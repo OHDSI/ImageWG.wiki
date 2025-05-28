@@ -37,12 +37,15 @@ The real-world data model and the objects are defined in DICOM Part 3.  Objects 
 
 <INSERT Part 3: Figure 7-1a. DICOM Model of the Real World>
 
-In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images). 
+In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images).  Note that the Equipment model, which determines the modality, is defined at the series level such that a single study can include multiple modalities, for example MR and PET.  Also note that the Frame of Reference, which defines spatial consistency by using a common coordinate system, is also defined at the series level.
 
 #### Instance Object Definitions (IODs)
 
 DICOM image objects are "composite" objects, meaning that for every image, both the "header" (attributes) and "body" (pixel data) are contained within each "instance".  These IODs are defined in Part 3.  A high level example is given below:
+
 <CREATE DIAGRAM>
+
+The header of an image consists of Modules and Attributes.   A Module is a grouped set of information, e.g., the [Patient Identification Module](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#table_C.2-2).   Attributes are individual pieces of information, e.g., "Patient Name".  In turn, Attributes are identified by attribute numbers, also commonly referred to as "tags".  Tags are represented as (GGGG,EEEE) where G is the Group Number and E is the element number.  As an example, the tag for "Patient Name" is (0010,0010).  Even numbered groups are public groups; odd numbered groups are private groups, which may be unpublished and undefined.
 
 The enumerated values for attributes are defined in both Part 3 and Part 16.
 
@@ -52,7 +55,14 @@ For clinical practice, the two primary forms of transport are the original "DIMS
 
 DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM header information which is often useful.
 
+<include a DICOMweb query example???>
+
+
 ### What is a UID 
+
+The concept of a "unique identifier" (UID) is critical in the DICOM standard.   A UID is a long numeric string, often following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
+
+The institution which owns this root is responsible for maintaining the unique values for every UID generated.  There are many algorithms which guarantee UID uniqueness by adding components including equipment instance, date and time (to ms) stamp, and other variables.
 
 ### What is PACS, VNA, Modality
 
