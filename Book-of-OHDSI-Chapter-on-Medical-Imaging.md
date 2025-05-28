@@ -60,9 +60,15 @@ DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM hea
 
 ### What is a UID 
 
-The concept of a "unique identifier" (UID) is critical in the DICOM standard.   A UID is a long numeric string, often following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
+The concept of a "unique identifier" (UID) is critical in the DICOM standard.   
+
+A UID is a long numeric string, often following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
 
 The institution which owns this root is responsible for maintaining the unique values for every UID generated.  There are many algorithms which guarantee UID uniqueness by adding components including equipment instance, date and time (to ms) stamp, and other variables.
+
+Every DICOM study which is created by any manufacturer has a unique Study Instance UID (0020,000D). Similarly, every Series Instance (0008,000D), and Instance (xxx) has a UID.
+
+DICOM Part 6 also maintains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
 
 ### What is PACS, VNA, Modality
 
