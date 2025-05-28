@@ -20,9 +20,30 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 ### The DICOM Standard 
 
+Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously adopted international standard for storing, transmitting, and handling medical imaging information and related data.
+
+DICOM has three primary components:
+1.) real world data model
+2.) object definition
+3.) transport
+
+DICOM also defines many enumerated value sets.
+
+DICOM is comprised of "Parts".  The standard is freely available at https://www.dicomstandard.org/current.
+
+The real-world data model and the objects are defined in DICOM Part 3.  Objects are defined for different modalities, e.g., "CT Image Object Definition (IOD)" in radiology and "VL Whole Slide Microscopy Image IOD" for pathology.
+
+The two primary forms of transport, the original "DIMSE Services" which is a unique tcp/ip protocol, and "DICOMweb" which is RESTful (http) services based, are defined in DICOM Part 4.
+
+For images, DICOM objects are "composite" objects, meaning that for every image, both the "header" (attributes) and "body" (pixel data) are contained within each "instance".   A high level example is given below:
+
+
+
 ### What is a UID 
 
 ### What is PACS, VNA, Modality
+
+Departments which typcially create DICOM-formatted images include Radiology and Cardiology, and, increasingly Pathology.  Dermatology and other visible light images are also being more commonly encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.
 
 ### Metadata vs image derived features 
 
