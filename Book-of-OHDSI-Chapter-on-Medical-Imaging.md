@@ -1,6 +1,6 @@
 # Book of OHDSI Chapter on Medical Imaging 
 ```SQL
-Select * From Imaging_Occurrence
+Select * From Image_Occurrence
 ```
 ## The Imaging extension tables into OMOP (structural changes) 1st paper  - Kyulee
 
