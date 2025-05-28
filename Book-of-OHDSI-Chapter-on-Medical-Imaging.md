@@ -18,26 +18,36 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 ## What is DICOM  
 
-### The DICOM Standard 
-
 Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously adopted international standard for storing, transmitting, and handling medical imaging information and related data.
 
+### The DICOM Standard 
+
 DICOM has three primary components:
-1.) real world data model
-2.) object definition
-3.) transport
+* 1.) real world data model
+* 2.) object definition
+* 3.) transport
 
-DICOM also defines many enumerated value sets.
+DICOM also defines many enumerated value sets, or vocabulary.
 
-DICOM is comprised of "Parts".  The standard is freely available at https://www.dicomstandard.org/current.
+The DICOM standard is comprised of "Parts" and is freely available at https://www.dicomstandard.org/current.
 
-The real-world data model and the objects are defined in DICOM Part 3.  Objects are defined for different modalities, e.g., "CT Image Object Definition (IOD)" in radiology and "VL Whole Slide Microscopy Image IOD" for pathology.
+#### Real World Model
 
-The two primary forms of transport, the original "DIMSE Services" which is a unique tcp/ip protocol, and "DICOMweb" which is RESTful (http) services based, are defined in DICOM Part 4.
+The real-world data model and the objects are defined in DICOM Part 3.  Objects are defined for different modalities, e.g., "CT Image Object Definition (IOD)" in radiology and "VL Whole Slide Microscopy Image IOD" for pathology.  The figure below describes the basic DICOM Real-World Model.
+<INSERT Part 3: Figure 7-1a. DICOM Model of the Real World>
 
-For images, DICOM objects are "composite" objects, meaning that for every image, both the "header" (attributes) and "body" (pixel data) are contained within each "instance".   A high level example is given below:
+In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images). 
 
+#### Instance Object Definitions (IODs)
 
+DICOM image objects are "composite" objects, meaning that for every image, both the "header" (attributes) and "body" (pixel data) are contained within each "instance".  These IODs are defined in Part 3.  A high level example is given below:
+<CREATE DIAGRAM>
+
+The enumerated values for attributes are defined in both Part 3 and Part 16.
+
+#### Transport
+
+For clinical practice, the two primary forms of transport are the original "DIMSE Services" which is a unique tcp/ip protocol, and "DICOMweb" which is RESTful (http) services based, which are defined in DICOM Part 4.
 
 ### What is a UID 
 
