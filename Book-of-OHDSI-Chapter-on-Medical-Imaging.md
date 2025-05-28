@@ -34,6 +34,7 @@ The DICOM standard is comprised of "Parts" and is freely available at https://ww
 #### Real World Model
 
 The real-world data model and the objects are defined in DICOM Part 3.  Objects are defined for different modalities, e.g., "CT Image Object Definition (IOD)" in radiology and "VL Whole Slide Microscopy Image IOD" for pathology.  The figure below describes the basic DICOM Real-World Model.
+
 <INSERT Part 3: Figure 7-1a. DICOM Model of the Real World>
 
 In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images). 
@@ -47,7 +48,9 @@ The enumerated values for attributes are defined in both Part 3 and Part 16.
 
 #### Transport
 
-For clinical practice, the two primary forms of transport are the original "DIMSE Services" which is a unique tcp/ip protocol, and "DICOMweb" which is RESTful (http) services based, which are defined in DICOM Part 4.
+For clinical practice, the two primary forms of transport are the original "DIMSE Services" which is a unique tcp/ip protocol, and "DICOMweb" which is RESTful (http) services based, which are defined in DICOM Part 4.   
+
+DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM header information which is often useful.
 
 ### What is a UID 
 
