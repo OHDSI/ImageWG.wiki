@@ -34,7 +34,7 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously and globally adopted international standard for storing, transmitting, and handling medical imaging information and related data.
 
-Other image formats, such as jpeg, png, and NIfTI are not used in clinical practice, with the exception of visible light images such as those used in dermatology.   Radiology, cardiology, and pathology images require more dynamic range (typically 12 bit) than other formats provide and do not contain the necessary header (e.g., patient identification and image acquisition, such as slice thickness) information.
+Other image formats, such as jpeg, png, and NIfTI are not used in clinical practice, with the exception of visible light images such as those used in dermatology.   Radiology, cardiology, and pathology images require more dynamic range (typically 12 bit) than other formats provide and do not contain the necessary header (e.g., patient identification and image acquisition, such as slice thickness) information.  Visible light images, such as dermatology and colonoscopy video, may be jpeg or other formats, encapsulated in a DICOM header.
 
 ### The DICOM Standard 
 
@@ -43,7 +43,7 @@ DICOM has three primary components:
 * 2.) object definition
 * 3.) transport
 
-DICOM also defines many enumerated value sets, or vocabulary.
+DICOM also defines many enumerated value sets, or vocabulary. 
 
 The DICOM standard is comprised of "Parts" and is freely available at https://www.dicomstandard.org/current.
 
@@ -63,7 +63,7 @@ DICOM image objects are "composite" objects, meaning that for every image, both 
 
 The header of an image consists of Modules and Attributes.   A Module is a grouped set of information, e.g., the [Patient Identification Module](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#table_C.2-2).   Attributes are individual pieces of information, e.g., "Patient Name".  In turn, Attributes are identified by attribute numbers, also commonly referred to as "tags".  Tags are represented as (GGGG,EEEE) where G is the Group Number and E is the element number.  As an example, the tag for "Patient Name" is (0010,0010).  Even numbered groups are public groups; odd numbered groups are private groups, which may be unpublished and undefined.
 
-The enumerated values for attributes are defined in both Part 3 and Part 16.
+The enumerated values for attributes are defined in both Part 3 and Part 16.   While DICOM 
 
 #### Transport
 
