@@ -30,7 +30,7 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 ### Scalability 
 
-## What is DICOM  -- Teri, Jen (Gabriel)
+## What is DICOM  -- prime:Teri, Jen (Gabriel)
 
 Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously adopted international standard for storing, transmitting, and handling medical imaging information and related data.
 
@@ -72,7 +72,7 @@ DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM hea
 <include a DICOMweb query example???>
 
 
-### What is a UID 
+### What is a UID - Teri
 
 The concept of a "unique identifier" (UID) is critical in the DICOM standard.   
 
@@ -84,21 +84,21 @@ Every DICOM study which is created by any manufacturer has a unique Study Instan
 
 DICOM Part 6 also maintains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
 
-### What is PACS, VNA, Modality
+### What is PACS, VNA, Modality - Teri
 
 Departments which typcially create DICOM-formatted images include Radiology and Cardiology, and, increasingly Pathology.  Dermatology and other visible light images are also being more commonly encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.
 
-### Metadata vs image derived features 
+### Metadata vs image derived features - Jen
 
-### Acquisition parameters (How the images were generated) 
+### Acquisition parameters (How the images were generated) - Jen
 
-### Image derived feature (Features that describe what is in the image) 
+### Image derived feature (Features that describe what is in the image) -Jen
 
 ## How is imaging typically integrated into clinical workflow  -- Jen, Teri
 
-### MRN, Imaging order, Accession Number, the Reporting 
+### MRN, Imaging order, Accession Number, the Reporting -Teri
 
-### Person Table, Procedure Table 
+### Person Table, Procedure Table -Jen
 
 ## What are the challenges of working with imaging data for research -- Blake, Paul (Eric to review)
 
