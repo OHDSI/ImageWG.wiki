@@ -32,7 +32,9 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 ## What is DICOM  -- prime:Teri, Jen (Gabriel)
 
-Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously adopted international standard for storing, transmitting, and handling medical imaging information and related data.
+Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously and globally adopted international standard for storing, transmitting, and handling medical imaging information and related data.
+
+Other image formats, such as jpeg, png, and NIfTI are not used in clinical practice, with the exception of visible light images such as those used in dermatology.   Radiology, cardiology, and pathology images require more dynamic range (typically 12 bit) than other formats provide and do not contain the necessary header (e.g., patient identification and image acquisition, such as slice thickness) information.
 
 ### The DICOM Standard 
 
