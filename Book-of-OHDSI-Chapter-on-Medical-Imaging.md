@@ -86,11 +86,13 @@ Every DICOM study which is created by any manufacturer has a unique Study Instan
 
 DICOM Part 6 also maintains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
 
-### What is PACS, VNA, Modality - Teri
+### What is a Modality, PACS, VNA - Teri
 
 Departments which typically create DICOM-formatted images include Radiology and Cardiology, and, increasingly, Pathology.  Dermatology and other visible light images are also being more commonly encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.  The DICOM headers are necessary to accurately store and index information.
 
-Radiologists and Cardiologists use a system called a Picture Archiving and Communication System (PACS), to retrieve a worklist (list of studies to be read), view images, create measurements and other analysis, interpret and store medical images.   These systems typically consist of multiple very high resolution monitors, an EHR monitor, and a report generation monitor as shown in the figure below.  Typically, a PACS system is specialized to a particular department, such as Radiology or Pathology.  PACS storage can be on-prem or cloud based.
+There are many different types of machines which create images, called "modalities".  Each modality employs specific techniques and physics.  In radiology, these include X-ray (XR), computed tomography (CT), magnetic resonance (MR), ultrasound (US), and more.  In cardiology, common modalities include echo (US) and angiography (XA).  In pathology, general microscopy (GM) or whole-slide microscopy (SM) are used.  In other clinical areas, for example colonoscopy, video imaging (XC) may be used.   The two letter modality specified value is stored in the DICOM attribute Modality (0008,0060).
+
+Radiologists and Cardiologists use a system called a Picture Archiving and Communication System (PACS) to retrieve a worklist (list of studies to be read), view images, create measurements and other analysis, interpret and store medical images.   These systems typically consist of multiple very high resolution monitors, an EHR monitor, and a report generation monitor as shown in the figure below.  Typically, a PACS system is specialized to a particular department, such as Radiology or Pathology.  PACS storage can be on-prem or cloud based.
 
 <INSERT FIGURE>
 
@@ -112,11 +114,17 @@ There are several critical pieces of information which must be accurately mapped
 
 ### MRN, Imaging order, Accession Number, and Reporting -Teri
 
-For clinical workflow in radiology, as well as many other departments, the ordering physician, for example primary care or ED, creates an order in the EHR which is a request for an imaging study.  An example is "CT Head".  At this time, an order number, also commonly called an "Accession Number" (0008,0050), is assigned.  The type of procedure, at a high level, is specified.  The procedure is scheduled at a specific date, time and location.  For advanced imaging (CT, MR, PET), a radiologist will often "protocol" the exam by specifying details such as kVP, slice thickness, pulse sequence, etc., based on the person and the anatomy being imaged.   At the time of the exam, the technologist will query the Radiology Information System (RIS), which can be a component of the EHR, for "the next patient", accurately obtaining the patient information and. 
+For clinical workflow in radiology, as well as many other departments, the ordering physician, for example primary care or ED, creates an order in the EHR which is a request for an imaging study to be performed.    At this time, an order number is assigned automatically by the EHR.  The type of procedure, at a high level, is specified.  An example is "CT Head". The procedure is scheduled at a specific date, time and location.  For advanced imaging (CT, MR, PET), a radiologist will often "protocol" the exam by specifying details such as kVP, slice thickness, pulse sequence, etc., based on the person and the anatomy being imaged.   At the time of the exam, the technologist will query the Radiology Information System (RIS) using a DICOM Modality Worklist Query (MWL), which is often a function of the EHR, for "the next patient" usually based on modality, date, and time, to accurately and electronically obtain the patient and procedure information.  It was not that long ago that all of this information was manually typed into the modality from a piece of paper by the technician.
 
-The Medical Record Number (MRN), also known as the Patient ID (PID), is assigned by the EHR and links all of a patient's information.  In HL7 v2, the PID element can be found in the PID segment of most messages. The DICOM attribute is 
+The order number is at the level of an EHR "orderable unit of work".  However, for some types of complex procedures, a single EHR order can map into multiple pieces of imaging work, based on either separation of time (e.g., two nuclear medicine (NM) scans required 8 hours apart, but part of the same "study") or by equipment (e.g., a PET and CT scans completed on two different pieces of equipment).  An "Accession Number" (0008,0050) is a unit of work which can be performed at a modality.  Typically, the order number will directly match the Accession Number in a 1:1 mapping. For example, a "CT Head" is one unit of work at a single modality.  However, a single EHR order number can map into multiple Accession numbers.
 
-The procedure types can be coded in LOINC, but often are site-specific orderables. 
+The Medical Record Number (MRN), also known as the Patient ID (PID), is assigned by the EHR and links all of a patient's information.  In HL7 v2, the PID element can be found in the PID segment of most messages. In HL7 FHIR, the MRN is in "identifier" element of the Patient Resource. The DICOM attribute is called Patient ID (0010,0020).  Using the contents of (0010,0020), all of a patient's studies can be located in a PACS or VNA.  The procedure names can be coded in LOINC, but often are site-specific orderables as text fields.
+
+When a radiology report is created, there are several pieces of information which are critical to link the report back to the patient record in the EHR.  These include the MRN, order number, and accession number.   There can be a single report per order number, or for complex imaging procedures, there can be a single report per accession number or a merged report can be created.
+
+For more detailed mapping of all of the required attributes, see the Integrating the Healthcare Enterprise (IHE) Radiology Technical Framework Scheduled Workflow (SWF.b) profile.  IHE is a standards organization which maps multiple standards together to solve the complete workflow for specific clinical use cases.
+
+
 
 ### Person Table, Procedure Table -Jen
 
@@ -148,7 +156,7 @@ The procedure types can be coded in LOINC, but often are site-specific orderable
 
 ### Location for imaging features 
 
-## Conventions  
+## Conventions  - Teri and Jen
 
 ### Private Tags 
 
@@ -162,7 +170,7 @@ The procedure types can be coded in LOINC, but often are site-specific orderable
 
 #### Note the model similarity to the note/Note_NLP model used for NLP/LLM work. 
 
-## Guide for harvesting your DICOM Sources into the OMOP CDM (ETL Guide) 
+## Guide for harvesting your DICOM Sources into the OMOP CDM (ETL Guide) - Teri
 
 ### Extracting the header data and ingesting into the measurements table 
 
