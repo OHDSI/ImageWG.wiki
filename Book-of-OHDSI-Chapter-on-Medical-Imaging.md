@@ -92,6 +92,8 @@ Departments which typically create DICOM-formatted images include Radiology and 
 
 Radiologists and Cardiologists use a system called a Picture Archiving and Communication System (PACS), to retrieve a worklist (list of studies to be read), view images, create measurements and other analysis, interpret and store medical images.   These systems typically consist of multiple very high resolution monitors, an EHR monitor, and a report generation monitor as shown in the figure below.  Typically, a PACS system is specialized to a particular department, such as Radiology or Pathology.  PACS storage can be on-prem or cloud based.
 
+<INSERT FIGURE>
+
 Radiology reports, which are typically narrative text with five predefined sections <REF>, are created using voice to text dictation in a separate, but integrated, application.   As seen in the figure above, the radiologist is reviewing the images while dictating the interpretation using the reporting application on the RIGHT/LEFT monitor.  After the radiologist has completed the interpretation, the report is reviewed, signed, and sent to the EHR.
 
 <INSERT PACS PHOTO>
