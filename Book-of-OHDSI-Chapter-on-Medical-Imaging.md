@@ -108,7 +108,15 @@ A Vendor Neutral Archive (VNA) is a very large storage system for medical images
 
 ## How is imaging typically integrated into clinical workflow  -- Jen, Teri
 
-### MRN, Imaging order, Accession Number, the Reporting -Teri
+There are several critical pieces of information which must be accurately mapped from the EHR to DICOM images and reports to ensure proper linkage of clinical information.
+
+### MRN, Imaging order, Accession Number, and Reporting -Teri
+
+For clinical workflow in radiology, as well as many other departments, the ordering physician, for example primary care or ED, creates an order in the EHR which is a request for an imaging study.  An example is "CT Head".  At this time, an order number, also commonly called an "Accession Number" (0008,0050), is assigned.  The type of procedure, at a high level, is specified.  The procedure is scheduled at a specific date, time and location.  For advanced imaging (CT, MR, PET), a radiologist will often "protocol" the exam by specifying details such as kVP, slice thickness, pulse sequence, etc., based on the person and the anatomy being imaged.   At the time of the exam, the technologist will query the Radiology Information System (RIS), which can be a component of the EHR, for "the next patient", accurately obtaining the patient information and. 
+
+The Medical Record Number (MRN), also known as the Patient ID (PID), is assigned by the EHR and links all of a patient's information.  In HL7 v2, the PID element can be found in the PID segment of most messages. The DICOM attribute is 
+
+The procedure types can be coded in LOINC, but often are site-specific orderables. 
 
 ### Person Table, Procedure Table -Jen
 
