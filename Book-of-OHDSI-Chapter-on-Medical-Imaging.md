@@ -34,7 +34,7 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously and globally adopted international standard for storing, transmitting, and handling medical imaging information and related data.
 
-Other image formats, such as jpeg, png, and NIfTI are not used in clinical practice, with the exception of visible light images such as those used in dermatology.   Radiology, cardiology, and pathology images require more dynamic range (typically 12 bit) than other formats provide and do not contain the necessary header (e.g., patient identification and image acquisition, such as slice thickness) information.  Visible light images, such as dermatology and colonoscopy video, may be jpeg or other formats, encapsulated in a DICOM header.
+Other image formats, such as jpeg, png, and NIfTI are not used in clinical practice, with the exception of visible light images such as those used in dermatology.   Radiology, cardiology, and pathology images require more dynamic range (typically 12 bit) than these formats provide and do not contain the necessary header (e.g., patient identification and image acquisition, such as slice thickness) information.  Visible light images, such as dermatology and colonoscopy video, may be jpeg or other formats, encapsulated in a DICOM header.
 
 ### The DICOM Standard 
 
@@ -53,7 +53,7 @@ The real-world data model and the objects are defined in DICOM Part 3.  Objects 
 
 <INSERT Part 3: Figure 7-1a. DICOM Model of the Real World>
 
-In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images).  Note that the Equipment model, which determines the modality, is defined at the series level such that a single study can include multiple modalities, for example MR and PET.  Also note that the Frame of Reference, which defines spatial consistency by using a common coordinate system, is also defined at the series level.
+In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images).  Note that the Equipment model, which determines the modality, is defined at the series level such that a single study can include multiple modalities, for example MR and PET.  Also note that the Frame of Reference, which defines spatial consistency by using a common coordinate system, is defined at the series level.
 
 #### Instance Object Definitions (IODs)
 
@@ -61,9 +61,9 @@ DICOM image objects are "composite" objects, meaning that for every image, both 
 
 <CREATE DIAGRAM>
 
-The header of an image consists of Modules and Attributes.   A Module is a grouped set of information, e.g., the [Patient Identification Module](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#table_C.2-2).   Attributes are individual pieces of information, e.g., "Patient Name".  In turn, Attributes are identified by attribute numbers, also commonly referred to as "tags".  Tags are represented as (GGGG,EEEE) where G is the Group Number and E is the element number.  As an example, the tag for "Patient Name" is (0010,0010).  Even numbered groups are public groups; odd numbered groups are private groups, which may be unpublished and undefined.
+The header of an image consists of Modules and Attributes.   A Module is a grouped set of information, e.g., the [Patient Identification Module](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#table_C.2-2).   Attributes are individual pieces of information, e.g., "Patient Name".  In turn, Attributes are identified by attribute numbers, also commonly referred to as "tags".  Tags are represented as (GGGG,EEEE) where G is the Group Number and E is the element number.  As an example, the tag for "Patient Name" is (0010,0010).  Even numbers are used for public groups; odd numbers indicate privately defined groups, which may be unpublished and undefined.
 
-The enumerated values for attributes are defined in both Part 3 and Part 16.   While DICOM 
+The enumerated values for attributes are defined in both Part 3 and Part 16.   While DICOM does define its own code system, enumerated values consist of SNOMED CT and LOINC codes when possible.
 
 #### Transport
 
@@ -78,17 +78,25 @@ DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM hea
 
 The concept of a "unique identifier" (UID) is critical in the DICOM standard.   
 
-A UID is a long numeric string, often following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
+A UID is a globally unique, long numeric string, often following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
 
 The institution which owns this root is responsible for maintaining the unique values for every UID generated.  There are many algorithms which guarantee UID uniqueness by adding components including equipment instance, date and time (to ms) stamp, and other variables.
 
-Every DICOM study which is created by any manufacturer has a unique Study Instance UID (0020,000D). Similarly, every Series Instance (0008,000D), and Instance (xxx) has a UID.
+Every DICOM study which is created by any manufacturer has a unique Study Instance UID (0020,000D). Similarly, every Series Instance (0020,000E), and Instance (0008,0018) has a UID.
 
 DICOM Part 6 also maintains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
 
 ### What is PACS, VNA, Modality - Teri
 
-Departments which typcially create DICOM-formatted images include Radiology and Cardiology, and, increasingly Pathology.  Dermatology and other visible light images are also being more commonly encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.
+Departments which typically create DICOM-formatted images include Radiology and Cardiology, and, increasingly, Pathology.  Dermatology and other visible light images are also being more commonly encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.  The DICOM headers are necessary to accurately store and index information.
+
+Radiologists and Cardiologists use a system called a Picture Archiving and Communication System (PACS), to retrieve a worklist (list of studies to be read), view images, create measurements and other analysis, interpret and store medical images.   These systems typically consist of multiple very high resolution monitors, an EHR monitor, and a report generation monitor as shown in the figure below.  Typically, a PACS system is specialized to a particular department, such as Radiology or Pathology.  PACS storage can be on-prem or cloud based.
+
+Radiology reports, which are typically narrative text with five predefined sections <REF>, are created using voice to text dictation in a separate, but integrated, application.   As seen in the figure above, the radiologist is reviewing the images while dictating the interpretation using the reporting application on the RIGHT/LEFT monitor.  After the radiologist has completed the interpretation, the report is reviewed, signed, and sent to the EHR.
+
+<INSERT PACS PHOTO>
+
+A Vendor Neutral Archive (VNA) is a very large storage system for medical images from clinical departments across the entire healthcare enterprise.  The intent of a VNA is reduce costs and increase efficiency by managing millions of images centrally.  VNAs can store petabytes, or even exabytes, of data. VNAs can be on-prem or cloud based.
 
 ### Metadata vs image derived features - Jen
 
