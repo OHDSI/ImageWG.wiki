@@ -49,11 +49,11 @@ The DICOM standard is comprised of "Parts" and is freely available at https://ww
 
 #### Real World Model
 
-The real-world data model and the objects are defined in DICOM Part 3.  Objects are defined for different modalities, e.g., "CT Image Object Definition (IOD)" in radiology and "VL Whole Slide Microscopy Image IOD" for pathology.  The figure below describes the basic DICOM Real-World Model.
+The real-world data model and the objects are defined in DICOM Part 3.  Objects are defined for different modalities, e.g., "CT Image Object Definition (IOD)" in radiology and "VL Whole Slide Microscopy Image IOD" for pathology.  The figure below is the basic DICOM Real-World Model.
 
 <INSERT Part 3: Figure 7-1a. DICOM Model of the Real World>
 
-In its most basic form, this data model defines that a patient may have one to many studies, a study is comprised of one to many series, and a series may have one to many instances (often images).  Note that the Equipment model, which determines the modality, is defined at the series level such that a single study can include multiple modalities, for example MR and PET.  Also note that the Frame of Reference, which defines spatial consistency by using a common coordinate system, is defined at the series level.
+In its most basic form, this data model defines that a patient may have one to many imaging studies, a study is comprised of one to many series, and a series may have one to many instances (often images).  Note that the Equipment module, which determines the modality, is defined at the series level such that a single study can include multiple modalities, for example MR and PET.  Also note that the Frame of Reference, which defines spatial consistency by using a common coordinate system, is defined at the series level.
 
 #### Instance Object Definitions (IODs)
 
@@ -63,7 +63,7 @@ DICOM image objects are "composite" objects, meaning that for every image, both 
 
 The header of an image consists of Modules and Attributes.   A Module is a grouped set of information, e.g., the [Patient Identification Module](https://dicom.nema.org/medical/dicom/current/output/html/part03.html#table_C.2-2).   Attributes are individual pieces of information, e.g., "Patient Name".  In turn, Attributes are identified by attribute numbers, also commonly referred to as "tags".  Tags are represented as (GGGG,EEEE) where G is the Group Number and E is the element number.  As an example, the tag for "Patient Name" is (0010,0010).  Even numbers are used for public groups; odd numbers indicate privately defined groups, which may be unpublished and undefined.
 
-The enumerated values for attributes are defined in both Part 3 and Part 16.   While DICOM does define its own code system, enumerated values consist of SNOMED CT and LOINC codes when possible.
+The enumerated values for attribute contents are defined in both Part 3 and Part 16.   While DICOM does define its own code system, enumerated values often consist of SNOMED CT and LOINC codes.
 
 #### Transport
 
@@ -73,18 +73,20 @@ DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM hea
 
 <include a DICOMweb query example???>
 
+The DICOMweb cheat sheet is also useful.  <NEED LINK>
+
 
 ### What is a UID - Teri
 
 The concept of a "unique identifier" (UID) is critical in the DICOM standard.   
 
-A UID is a globally unique, long numeric string, often following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
+A UID is a globally unique, long numeric string, following the ISO OID (Object Identifier) structure, e.g., "1.2.840.113754.5.23454656".   In this example, "1.2.840.113754" is the UID root registered through ANSI for the Veteran Affairs (VA) Vista system.  The DICOM UID root is "1.2.840.10008".
 
 The institution which owns this root is responsible for maintaining the unique values for every UID generated.  There are many algorithms which guarantee UID uniqueness by adding components including equipment instance, date and time (to ms) stamp, and other variables.
 
-Every DICOM study which is created by any manufacturer has a unique Study Instance UID (0020,000D). Similarly, every Series Instance (0020,000E), and Instance (0008,0018) has a UID.
+Every DICOM study which is created by any manufacturer has a unique Study Instance UID (0020,000D). Similarly, every Series Instance (0020,000E) and SOP Class (e.g., image) Instance (0008,0018) has a UID.
 
-DICOM Part 6 also maintains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
+DICOM Part 6 contains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
 
 ### What is a Modality, PACS, VNA - Teri
 
