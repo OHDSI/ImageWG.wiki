@@ -30,13 +30,13 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 ### Scalability 
 
-## What is DICOM  -- prime:Teri, Jen (Gabriel)
+## What is DICOM  -- prime:Teri, Jen (Gabriel)   (JEN, ready for review)
 
 Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously and globally adopted international standard for storing, transmitting, and handling medical imaging information and related data.
 
 Other image formats, such as jpeg, png, and NIfTI are not used in clinical practice, with the exception of visible light images such as those used in dermatology.   Radiology, cardiology, and pathology images require more dynamic range (typically 12 bit) than these formats provide and do not contain the necessary header (e.g., patient identification and image acquisition, such as slice thickness) information.  Visible light images, such as dermatology and colonoscopy video, may be jpeg or other formats, encapsulated in a DICOM header.
 
-### The DICOM Standard 
+### The DICOM Standard  (JEN, ready for review)
 
 DICOM has three primary components:
 * 1.) real world data model
@@ -76,7 +76,7 @@ DICOMweb does have a /metadata retrieve parameter to retrieve only the DICOM hea
 The DICOMweb cheat sheet is also useful.  <NEED LINK>
 
 
-### What is a UID - Teri
+### What is a UID - Teri  (JEN, ready for review)
 
 The concept of a "unique identifier" (UID) is critical in the DICOM standard.   
 
@@ -88,21 +88,19 @@ Every DICOM study which is created by any manufacturer has a unique Study Instan
 
 DICOM Part 6 contains a [list of DICOM-registered UIDs.](https://dicom.nema.org/medical/dicom/current/output/html/part06.html#chapter_A).  Every DICOM object definition has an associated UID.
 
-### What is a Modality, PACS, VNA - Teri
+### What is a Modality, PACS, VNA - Teri  (JEN, ready for review)
 
-Departments which typically create DICOM-formatted images include Radiology and Cardiology, and, increasingly, Pathology.  Dermatology and other visible light images are also being more commonly encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.  The DICOM headers are necessary to accurately store and index information.
+Departments which typically create DICOM-formatted images include Radiology and Cardiology, and, increasingly, Pathology.  It is also becoming more common for Dermatology and other visible light images to be encapsulated in a DICOM header to be managed and stored at the healthcare enterprise level.  The DICOM headers are necessary to accurately store and index information.
 
-There are many different types of machines which create images, called "modalities".  Each modality employs specific techniques and physics.  In radiology, these include X-ray (XR), computed tomography (CT), magnetic resonance (MR), ultrasound (US), and more.  In cardiology, common modalities include echo (US) and angiography (XA).  In pathology, general microscopy (GM) or whole-slide microscopy (SM) are used.  In other clinical areas, for example colonoscopy, video imaging (XC) may be used.   The two letter modality specified value is stored in the DICOM attribute Modality (0008,0060).
+There are many different types of machines which create images, called "modalities".  Each modality employs specific techniques and physics.  In radiology, these include X-ray (XR), computed tomography (CT), magnetic resonance (MR), ultrasound (US), and more.  In cardiology, common modalities include echo (US), angiography (XA), and ECG.  In pathology, general microscopy (GM) or whole-slide microscopy (SM) are used.  In other clinical areas, for example colonoscopy, video imaging (XC) may be used.   The two letter modality specified value is stored in the DICOM attribute Modality (0008,0060).
 
 Radiologists and Cardiologists use a system called a Picture Archiving and Communication System (PACS) to retrieve a worklist (list of studies to be read), view images, create measurements and other analysis, interpret and store medical images.   These systems typically consist of multiple very high resolution monitors, an EHR monitor, and a report generation monitor as shown in the figure below.  Typically, a PACS system is specialized to a particular department, such as Radiology or Pathology.  PACS storage can be on-prem or cloud based.
 
-<INSERT FIGURE>
+<INSERT PACS FIGURE>
 
-Radiology reports, which are typically narrative text with five predefined sections <REF>, are created using voice to text dictation in a separate, but integrated, application.   As seen in the figure above, the radiologist is reviewing the images while dictating the interpretation using the reporting application on the RIGHT/LEFT monitor.  After the radiologist has completed the interpretation, the report is reviewed, signed, and sent to the EHR.
+Radiology reports, which are typically narrative text with five predefined sections <REF>, are created using voice to text dictation in a separate, but integrated, application.   As seen in the figure above, the radiologist is reviewing the images while dictating the interpretation using the reporting application on the RIGHT/LEFT monitor.  After the radiologist has completed the interpretation, the report is reviewed, signed, and sent to the EHR where it is permanently stored.
 
-<INSERT PACS PHOTO>
-
-A Vendor Neutral Archive (VNA) is a very large storage system for medical images from clinical departments across the entire healthcare enterprise.  The intent of a VNA is reduce costs and increase efficiency by managing millions of images centrally.  VNAs can store petabytes, or even exabytes, of data. VNAs can be on-prem or cloud based.
+A Vendor Neutral Archive (VNA) is a very large storage system for medical images from clinical departments across the entire healthcare enterprise.  The intent of a VNA is reduce costs and increase efficiency by centrally managing millions of images.  VNAs can store petabytes, or even exabytes, of data. VNAs can be on-prem or cloud based.
 
 ### Metadata vs image derived features - Jen
 
@@ -114,9 +112,9 @@ A Vendor Neutral Archive (VNA) is a very large storage system for medical images
 
 There are several critical pieces of information which must be accurately mapped from the EHR to DICOM images and reports to ensure proper linkage of clinical information.
 
-### MRN, Imaging order, Accession Number, and Reporting -Teri
+### MRN, Imaging order, Accession Number, and Reporting -Teri  (JEN, ready for review)
 
-For clinical workflow in radiology, as well as many other departments, the ordering physician, for example primary care or ED, creates an order in the EHR which is a request for an imaging study to be performed.    At this time, an order number is assigned automatically by the EHR.  The type of procedure, at a high level, is specified.  An example is "CT Head". The procedure is scheduled at a specific date, time and location.  For advanced imaging (CT, MR, PET), a radiologist will often "protocol" the exam by specifying details such as kVP, slice thickness, pulse sequence, etc., based on the person and the anatomy being imaged.   At the time of the exam, the technologist will query the Radiology Information System (RIS) using a DICOM Modality Worklist Query (MWL), which is often a function of the EHR, for "the next patient" usually based on modality, date, and time, to accurately and electronically obtain the patient and procedure information.  It was not that long ago that all of this information was manually typed into the modality from a piece of paper by the technician.
+For clinical workflow in radiology, as well as many other departments, the ordering physician, for example primary care or ED, creates an order in the EHR which is a request for an imaging study to be performed.    At this time, an order number is assigned automatically by the EHR.  The type of procedure, at a high level, is specified.  An example is "CT Head". The procedure is scheduled at a specific date, time and location.  For advanced imaging (CT, MR, PET), a radiologist will often "protocol" the exam by specifying details such as kVP, slice thickness, pulse sequence, etc., based on the person and the anatomy being imaged.   At the time of the exam, the technologist will query the Radiology Information System (RIS) using a DICOM Modality Worklist Query (MWL).  The RIS can be an application within the EHR or a separate system.  The modality will often query for "the next patient" usually based on modality, date, and time, to accurately and electronically obtain the patient and procedure information.  It was not that long ago that all of this information was manually typed into the modality from a piece of paper by the technician.
 
 The order number is at the level of an EHR "orderable unit of work".  However, for some types of complex procedures, a single EHR order can map into multiple pieces of imaging work, based on either separation of time (e.g., two nuclear medicine (NM) scans required 8 hours apart, but part of the same "study") or by equipment (e.g., a PET and CT scans completed on two different pieces of equipment).  An "Accession Number" (0008,0050) is a unit of work which can be performed at a modality.  Typically, the order number will directly match the Accession Number in a 1:1 mapping. For example, a "CT Head" is one unit of work at a single modality.  However, a single EHR order number can map into multiple Accession numbers.
 
