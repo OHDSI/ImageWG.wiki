@@ -130,6 +130,10 @@ For more detailed mapping of all of the required attributes, see the Integrating
 
 
 ### Person Table, Procedure Table -Jen
+The imaging extension tables—Image_occurrence and Image_feature—adhere to the standardized structure used across OMOP clinical domain tables. Both tables are linked to the person table, maintaining the person-centric design of the CDM. The Image_occurrence table extends the Procedure_occurrence table by indexing individual DICOM files that are associated with a specific imaging procedure. Each row in Image_occurrence represents a unique DICOM series, providing traceability to the source image.
+ 
+The Image_feature table stores metadata elements or image-derived features, with each row capturing a single attribute extracted from an image. This includes both acquisition parameters (e.g., modality, sequence type) and algorithm-generated features (e.g., segment volume, texture). Together, these tables enable structured and scalable representation of imaging data while preserving linkage to procedures and persons in the broader OMOP CDM framework. 
+![image](https://github.com/user-attachments/assets/11df1209-8a50-4de3-a9d9-5902614816b2)
 
 ## What are the challenges of working with imaging data for research -- Blake, Paul (Eric to review)
 
