@@ -164,6 +164,20 @@ The Image_feature table stores metadata elements or image-derived features, with
 
 ### Body part imaged 
 
+Body part imaged is part of the image acquisition attributes and is captured in the image_occurrence table anatomic_site_concept_id.
+
+Body part imaged can either be "coarse" (e.g., abdomen) or "fine grained" (e.g., liver).   In [DICOM Part 16, Table CID 4](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#sect_CID_4) contains a shorter "coarse" list of anatomical locations coded in SNOMED CT.  Institutions which implement the MI-CDM extensions must use the OHDSI conventions for the body part imaged field to be useful.
+
+It should be noted that there are some hierarchical relationships built into the SNOMED CT anatomical reference model, but this is not extensive.
+
+There are several attributes to identify the body part imaged in the DICOM standard.  Unfortunately, this is not a uniformly coded attribute across modality vendors and often requires mapping for consistency and to be able to query for known values.
+
+The most commonly used attribute is "Body Part Examined" (0018,0015) which is defined at the Series level.  The value representation is type "code string" or "CS".  The defined terms for "Body Part Examined" are found in DICOM Part 16 [Annex L "Correspondence of Anatomic Region Codes and Body Part Examined Defined Terms"](https://dicom.nema.org/medical/dicom/current/output/html/part16.html#table_L-1).  These codes are primarily SNOMED CT codes.  Sometimes, just the "Code Meaning" (text string) is used as the value for (0018,0015). However, the DICOM standard also allows for the technologist to enter "site specific text" in this field and, unfortunately, this is often the case in the real-world.  As part of DICOM image header ETL, there typically needs to be logic to map to a standard concept. 
+
+There is also an "Anatomic Region Sequence" (0008,2218) attribute at the Series level intended to supercede "Body Part Examined".  "Anatomic Region Sequence" has a value representation of "sequence" or "SQ".   As a code sequence, this attributed is expected to use the coded value from Annex L above, not just the "Code Meaning" or text string described above.
+
+Finally, for some body parts, laterality must be considered.  DICOM contains "Laterality" (0020,0060) at the series level with the enumerated value options of "L" and "R".   There is a coded sequence attribute "Anatomic Region Modifier Sequence" (0008, 2220) defined at the Series level which can be used for laterality using SNOMED CT codes for "Left", "Right", "Unilateral", and "Bilateral".
+
 ### Location for imaging features 
 
 ## Conventions  - Teri and Jen
