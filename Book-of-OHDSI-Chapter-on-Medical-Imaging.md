@@ -1,3 +1,6 @@
+
+**# PLEASE DO NOT MAKE ANY MORE CHANGES TO THIS WIKI!!  We are temporarily moving to a word document for the Book of OHDSI chapter.  This wiki page will remain with more detail, but is temporarily suspended.  - Teri Sippel Schmidt (tsippel1@jh.edu)**
+
 # Book of OHDSI Chapter on Medical Imaging 
 ```SQL
 Select * From Image_Occurrence
