@@ -9,6 +9,10 @@ Select * From Image_Occurrence
 ```
 ## The Imaging extension tables into OMOP (structural changes) 1st paper  - Kyulee
 
+can we use this somewhere:
+
+The use of high resolution digital images and whole slide images (WSI) allows evaluation using automated ML and AI-based methods of scoring, including Convolutional Neural Networks (CNNs), Deep Learning-Based Segmentation, and Radiomics and Machine Learning Classifiers. Automated feature identification in each image facilitates reproducible measurements and quantification. These measured features are then linked with the clinicopathological data (e.g. tumour size, patient age) to provide faster and improved diagnosis and treatment recommendations for clinicians that will speed up diagnosis and improve patient survival. 
+
 ### Data Structures
 
 #### Imaging Occurrence Table 
