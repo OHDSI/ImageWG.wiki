@@ -4,6 +4,10 @@ Park WY, Jeon K, Schmidt TS, Kondylakis H, Alkasab T, Dewey BE, You SC, Nagy P. 
 
 ## Medical Imaging DICOM Vocabulary data elements:
 
-## Kylee's papers
+Park WY, Sippel Schmidt TS, Salvador G, O’Donnell K, Genereaux B, Jeon K, You SC, Dewey BE, Nagy P; Alzheimer’s Disease Neuroimaging Initiative. Breaking data silos: Incorporating the DICOM imaging standard into the OMOP CDM to enable multimodal research. J Am Med Inform Assoc. 2025;ocaf091. doi:10.1093/jamia/ocaf091.
+
+## Standardization for reproducible imaging AI:
+
+Jeon K, Park WY, Kahn CE Jr, Nagy P, You SC, Yoon SH. Advancing medical imaging research through standardization: The path to rapid development, rigorous validation, and robust reproducibility. Invest Radiol. 2025;60(1):1. doi:10.1097/RLI.0000000000001106.
 
 ## what else
