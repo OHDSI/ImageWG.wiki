@@ -4,6 +4,8 @@
 # **<STOP!>**
 
 # Book of OHDSI Chapter on Medical Imaging 
+
+ADD PDF to final chapter
 ```SQL
 Select * From Image_Occurrence
 ```
