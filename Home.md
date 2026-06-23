@@ -1,6 +1,6 @@
 # Welcome to the OHDSI Medical Imaging Workgroup (ImageWG) wiki!
 
-##How to use this wiki 
+## How to use this wiki 
 
 This wiki is intended for individuals integrating imaging with clinical EHR data.  That is, individuals who are implementing the OHDSI OMOP Medical Imaging Extensions to the Common Data Model (MI CDM).
 
