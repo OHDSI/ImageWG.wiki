@@ -41,7 +41,19 @@ Reference something else.
 
 ## Step XX: Add DICOM vocabulary (as OMOP concepts)
 
+
 ## Step XX: Determining High value DICOM Attributes
+
+Each modality in DICOM has a separate "Instance Object Definition" or IOD.  For example, "CT IOD".  Each modality then has different DICOM attributes defined.  Additionally, DICOM attributes are defined at the Study, Series or Instance level.  Although most high value DICOM attributes are defined at the study and series level, there may be some which are defined at the instance level.
+
+Add Kyulee's list here 
+
+
+## Step XX: DICOM Image ETL (Attributes) Conventions  
+
+### Private Tags 
+
+### Accession number linking 
 
 
 ## Step XX: Methods to harvest DICOM Image Attributes
@@ -62,13 +74,6 @@ Reference something else.
 
 
 
-## Step XX: DICOM Image ETL (Attributes) Conventions  
-
-### High Value Public Tags 
-
-### Private Tags 
-
-### Accession number linking 
 
 ## Step XX: Image Feature and Results ETL Conventions  
 
