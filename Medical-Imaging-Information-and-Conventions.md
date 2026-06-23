@@ -1,5 +1,6 @@
-
 # Adding Imaging to the OMOP CDM
+
+If you are just beginning, we strongly recommend that you read the Book of OHDSI chapter on Medical Imaging first.  ADD LINK.
 
 ## Decision tree - Getting started
 
