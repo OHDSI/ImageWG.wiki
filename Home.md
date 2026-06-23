@@ -28,10 +28,10 @@ Medical Imaging Research has accelerated greatly since 2012 and the invention of
 To date, the traditional way to bring radiological concepts into the OMOP data model has been through text extraction techniques from radiological notes.  Radiology notes acquired clinically often lack the structured morphological features that are of benefit to research.  The work described here is an Imaging extension to the OMOP model to enable source imaging data to be indexable into the OMOP model along with features derived from segmentation algorithms.
 
 
-### Vision for federated learning with imaging data we can accomplish 
+### Vision for federated learning with imaging data we can accomplish  - needs an author
 
-### Scalability 
+### Scalability - needs an author
 
-### Provenance of imaging derived features 
+### Provenance of imaging derived features - needs an author
 
 
