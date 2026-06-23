@@ -11,7 +11,7 @@ Do you have standard OMOP CDM installed?
 Yes:  Add Medical Imaging extension tables
 No:   Install OMOP CDM (back to step 1)
 
-from add MI tables:  Add DICOM vocabulary (as OMOP concepts)
+from add MI tables:  Add DICOM vocabulary as OMOP concepts
 
 do you have access to DICOM headers?
 >>
@@ -39,7 +39,7 @@ Reference something else.
 
 ### DDL, DML 
 
-## Step XX: Add DICOM vocabulary (as OMOP concepts)
+## Step XX: Add DICOM vocabulary as OMOP concepts
 
 
 ## Step XX: Determining High value DICOM Attributes
@@ -65,14 +65,9 @@ Add Kyulee's list here
 ### Data Quality tests they can run to assess their goal 
 
 
-
-
-
 ### How would keep current  
 
 ### Performance throttling needed for migration off of Production PACS systems.  Throughput concerns on the overall system. 
-
-
 
 
 ## Step XX: Image Feature and Results ETL Conventions  
