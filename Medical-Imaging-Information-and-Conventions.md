@@ -41,6 +41,8 @@ Reference something else.
 
 ## Step XX: Add DICOM vocabulary as OMOP concepts
 
+Standard concepts v. custom concepts - where are we now regarding vocab integration?
+
 
 ## Step XX: Determining High value DICOM Attributes
 
