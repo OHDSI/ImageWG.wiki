@@ -9,7 +9,7 @@ Navigation of pages is along the right hand side.
 This wiki consists of:
 
 1. Goals of incorporating imaging into Observational Research
-2. Book of OHDSI Medical Imaging Chapter - the best introduction
+2. Book of OHDSI Medical Imaging Chapter - the high level introduction
 3. Charter of Imaging Evidence Network members - how we work together to produce evidence
 4. The Digital Imaging Communication in Medicine (DICOM) International Standard - Background
 5. Getting started:  Decision tree, ETL methods, and ETL conventions - technical implementation
