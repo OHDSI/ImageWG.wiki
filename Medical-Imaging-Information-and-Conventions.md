@@ -27,9 +27,55 @@ do you have image driven features available?
 yes: leverage image_occurrence table that was just populated to follow the provenance; find standarized vocab for your features (RadLex concepts not yet available, but phase 2)
 no: done
 
+-----------------
+## Step XX: DICOM Image (Attributes) Methods (harvesting DICOM sources)
+
+### Extracting the header data and ingesting into the measurements table 
+
+### Data Quality tests they can run to assess their goal 
+
+### DDL, DML 
+
+### How would you index the DICOM archive for the ETL 
+
+### How would keep current  
+
+### Performance throttling needed for migration off of Production PACS systems.  Throughput concerns on the overall system. 
 
 
 
-## 
+## Step XX: DICOM Image ETL (Attributes) Conventions  
 
-##
+### High Value Public Tags 
+
+### Private Tags 
+
+### Accession number linking 
+
+## Step XX: Image Feature and Results ETL Conventions  
+
+### Linking imaging features and results from radiology reports
+
+#### Compare image derived features to interpretation from imaging specialists 
+
+#### Note the model similarity to the note/Note_NLP model used for NLP/LLM work. 
+
+### The pipeline for taking imaging, apply algorithms, and generating imaging features with provenance 
+
+### Version control of the algorithm used 
+
+### How to generate concepts for radionomic features 
+
+### Where is the feature location coding with a concept 
+
+### Granularity 
+
+### How do we link features together into imaging findings 
+
+### Aka a finding is a nodule which has many features 
+
+### How do we link imaging findings over time or across imaging modalities 
+
+#### Episode and episode events tables 
+
+### Vocabulary issues around imaging findings (e;g., RadLex)
