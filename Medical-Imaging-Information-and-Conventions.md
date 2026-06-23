@@ -28,7 +28,7 @@ yes: leverage image_occurrence table that was just populated to follow the prove
 no: done
 
 -----------------
-## Step XX: DICOM Image (Attributes) Methods (harvesting DICOM sources)
+## Step XX: Methods to harvest DICOM Image Attributes
 
 ### Extracting the header data and ingesting into the measurements table 
 
