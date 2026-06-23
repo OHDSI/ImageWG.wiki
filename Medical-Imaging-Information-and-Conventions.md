@@ -29,15 +29,32 @@ yes: leverage image_occurrence table that was just populated to follow the prove
 no: done
 
 -----------------
+## Step XX:  Installing OMOP
+
+Reference something else.
+
+## Step XX:  Add Medical Imaging extension tables
+
+### GitHub
+
+### DDL, DML 
+
+## Step XX: Add DICOM vocabulary (as OMOP concepts)
+
+## Step XX: Determining High value DICOM Attributes
+
+
 ## Step XX: Methods to harvest DICOM Image Attributes
 
 ### Extracting the header data and ingesting into the measurements table 
 
+### Indexing a DICOM archive for the ETL 
+
 ### Data Quality tests they can run to assess their goal 
 
-### DDL, DML 
 
-### How would you index the DICOM archive for the ETL 
+
+
 
 ### How would keep current  
 
