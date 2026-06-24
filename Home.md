@@ -13,7 +13,7 @@ This wiki consists of:
 3. [Charter of Imaging Evidence Network](https://github.com/OHDSI/ImageWG/wiki/Imaging-Evidence-Network-Governance) members - how we work together to produce evidence
 4. The DICOM Standard - [Background and Complexities](https://github.com/OHDSI/ImageWG/wiki/DICOM-Background)
 5. Getting started:   [Decision tree, ETL methods, and ETL conventions](https://github.com/OHDSI/ImageWG/wiki/Medical-Imaging-Information-and-Conventions) - technical implementation
-6. Reference papers and materials
+6.  [Reference papers and materials](https://github.com/OHDSI/ImageWG/wiki/References-to-relevant-journal-articles)
 
 ---------------
 
