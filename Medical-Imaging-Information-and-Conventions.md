@@ -1,78 +1,121 @@
-# Adding Imaging to the OMOP CDM
+> If you are just beginning, we strongly recommend that you read the Book of OHDSI chapter on Medical Imaging first.  ADD LINK.
 
-If you are just beginning, we strongly recommend that you read the Book of OHDSI chapter on Medical Imaging first.  ADD LINK.
-
-## Decision tree - Getting started
+## 💡 Getting started
+Follow this flowchart to 
 <img width="900" height="400" alt="MI-CDM Convention - Page 1" src="https://github.com/user-attachments/assets/cf2b77bc-3ca2-4eea-b451-b9ca8e354673"/>
 
------------------
-## Step XX:  Installing OMOP
+### 1:  Installing OMOP
 
-Reference something else.
+Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: https://github.com/OHDSI/CommonDataModel.
 
-## Step XX:  Add Medical Imaging extension tables
-
-### GitHub
-
-### DDL, DML 
-
-## Step XX: Add DICOM vocabulary as OMOP concepts
-
-Standard concepts v. custom concepts - where are we now regarding vocab integration?
+### 2:  Add Medical Imaging extension tables
 
 
-## Step XX: Determining High value DICOM Attributes
+    CREATE TABLE dbo.image_occurrence(
+        image_occurrence_id integer NOT NULL,
+        person_id integer NOT NULL,
+        procedure_occurrence_id integer NOT NULL,
+        visit_occurrence_id integer,
+        anatomic_site_concept_id integer,
+        wadors_uri varchar(10000),
+        local_path varchar(10000),
+        image_occurrence_date date NOT NULL,
+        image_study_uid varchar(10000) NOT NULL,
+        image_series_uid varchar(10000) NOT NULL,
+        modality_concept_id integer NOT NULL
+    );
 
-Each modality in DICOM has a separate "Instance Object Definition" or IOD.  For example, "CT IOD".  Each modality then has different DICOM attributes defined.  Additionally, DICOM attributes are defined at the Study, Series or Instance level.  Although most high value DICOM attributes are defined at the study and series level, there may be some which are defined at the instance level.
+    CREATE TABLE dbo.image_feature(
+        image_feature_id integer NOT NULL,
+        person_id integer NOT NULL,
+        image_occurrence_id integer NOT NULL,
+        image_feature_event_field_concept_id integer,
+        image_feature_event_id integer,
+        image_feature_concept_id integer NOT NULL,
+        image_feature_type_concept_id integer NOT NULL,
+        image_finding_concept_id integer,
+        image_finding_id integer,
+        anatomic_site_concept_id integer,
+        alg_system varchar(10000),
+        alg_datetime timestamp
+    );
 
-Add Kyulee's list here 
+### 3: Add DICOM vocabulary as OMOP concepts
 
+<Standard concepts v. custom concepts - where are we now regarding vocab integration?>
 
-## Step XX: DICOM Image ETL (Attributes) Conventions  
+### 4: Establish a process to extract DICOM headers from PACS/VNA or a local repository
 
-### Private Tags 
+Implementation approaches vary across institutions. The primary goal is to extract DICOM header metadata without disrupting clinical operations. Before extraction, assess the expected storage and computational requirements, particularly when working with large imaging archives.
 
-### Accession number linking 
+Although DICOM image files can be large, the MI-CDM imaging extension requires only DICOM metadata and not the pixel data itself. Therefore, extracting headers separately from image pixels can substantially reduce storage and processing demands.
 
+Another critical consideration is establishing a reliable linkage between DICOM data and the corresponding procedure or procedure order in the clinical data warehouse. Plan the de-identification workflow carefully, as de-identifying DICOM files before linkage may remove the identifiers required to connect imaging data with clinical records in the research database.
 
-## Step XX: Methods to harvest DICOM Image Attributes
+### 5: Review proposed DICOM attribute list
 
-### Extracting the header data and ingesting into the measurements table 
+DICOM metadata contains both standard (public) attributes and manufacturer-specific private attributes. The MI-CDM DICOM Concepts vocabulary currently includes standard DICOM attributes and values defined by the DICOM standard. Private attributes are not included because their definitions vary across manufacturers and implementations.
 
-### Indexing a DICOM archive for the ETL 
+If your institution or research community relies on private attributes, we recommend creating custom concepts and mappings to incorporate them into your local implementation. Examples may include manufacturer-specific acquisition parameters, reconstruction settings, or other metadata not represented in the DICOM standard.
 
-### Data Quality tests they can run to assess their goal 
+The proposed attribute list is intended to capture metadata that are commonly used for observational research, imaging phenotyping, cohort discovery, and data quality assessment. Because DICOM files contain thousands of potential attributes, loading every available attribute may increase storage and processing requirements without providing meaningful research value.
 
+We encourage implementers to review the proposed attribute list and identify any frequently requested attributes that are missing. Feedback from the community will help refine future versions of the vocabulary and recommended attribute sets. Current proposed attribute lists are available for MR, CT, and mammography (MG) imaging modalities.
 
-### How would keep current  
+<Add Kyulee's list here>
 
-### Performance throttling needed for migration off of Production PACS systems.  Throughput concerns on the overall system. 
+### 6: ETL DICOM Attributes
 
+<add details>:
+ - Extracting the header data and ingesting it into the measurements table 
+ - Indexing a DICOM archive for the ETL 
+ - Data Quality tests they can run to assess their goal 
+ - How would you keep current  
+ - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. 
 
-## Step XX: Image Feature and Results ETL Conventions  
+### 7: Do you have image-derived features?
 
-### Linking imaging features and results from radiology reports
+Image-derived features are findings or measurements generated directly from image pixels. Examples include outputs from image analysis algorithms, artificial intelligence models, segmentation results, radiomics features, and DICOM Structured Reports (SR).
 
-#### Compare image derived features to interpretation from imaging specialists 
+These features should be stored in the Image_feature table and linked to the corresponding Image_occurrence record to preserve provenance.
 
-#### Note the model similarity to the note/Note_NLP model used for NLP/LLM work. 
+Features extracted from radiology reports are not considered image-derived features. Instead, they should be represented using the OMOP NOTE and NOTE_NLP tables and linked to the corresponding Image_occurrence record when appropriate.
 
-### The pipeline for taking imaging, apply algorithms, and generating imaging features with provenance 
+### 8: Have you implemented the MI-CDM?
 
-### Version control of the algorithm used 
+Before loading image-derived features, the source imaging series should already be represented in the Image_occurrence table. This linkage is essential for maintaining provenance and documenting the origin of each derived feature.
 
-### How to generate concepts for radionomic features 
+By linking records in Image_feature to Image_occurrence, researchers can determine which image was used to generate a feature, measurement, or algorithm result. This provenance information supports reproducibility, validation, and downstream analysis.
 
-### Where is the feature location coding with a concept 
+### 9: Do you have standardized concepts for the features?
 
-### Granularity 
+Image-derived features should be represented using standardized concepts from existing OMOP vocabularies. Standardized concepts improve interoperability, enable consistent analysis across institutions, and support federated research.
 
-### How do we link features together into imaging findings 
+Depending on the feature, appropriate vocabularies may include LOINC, SNOMED CT, DICOM, or other OMOP-supported terminologies. Future versions of MI-CDM are expected to incorporate concepts from the Radiology Lexicon (RadLex) to better support radiology-specific findings and imaging phenotypes.
 
-### Aka a finding is a nodule which has many features 
+If a suitable standardized concept is not available, define a custom concept as described in Section 11.
 
-### How do we link imaging findings over time or across imaging modalities 
+### 10: ETL Image features
 
-#### Episode and episode events tables 
+<add details>
 
-### Vocabulary issues around imaging findings (e;g., RadLex)
+### 11: Define custom concepts
+
+When a required imaging feature, finding, or algorithm output cannot be represented using an existing standardized concept, implementers may create custom concepts following OMOP CDM conventions.
+
+OHDSI recommends assigning custom concept identifiers within the 2-billion range to avoid conflicts with concepts distributed through the standard OMOP vocabularies. Custom concepts should be clearly documented and maintained locally to support reproducibility and future vocabulary harmonization efforts.
+
+### FAQ
+ - Linking imaging features and results from radiology reports
+ - Compare image-derived features to interpretation from imaging specialists 
+ - Note the model similarity to the note/Note_NLP model used for NLP/LLM work. 
+ - The pipeline for taking imaging, applying algorithms, and generating imaging features with provenance 
+ - How to generate concepts for radionomic features 
+ - Where is the feature location coding with a concept 
+ - Granularity 
+ - How do we link features together into imaging findings 
+ - Version control of the algorithm used 
+ - Aka a finding is a nodule which has many features 
+ - How do we link imaging findings over time or across imaging modalities 
+ - Episode and episode events tables 
+ - Vocabulary issues around imaging findings (e;g., RadLex)
