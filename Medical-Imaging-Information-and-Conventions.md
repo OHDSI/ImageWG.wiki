@@ -1,7 +1,11 @@
-> If you are just beginning, we strongly recommend that you read the Book of OHDSI chapter on Medical Imaging first.  ADD LINK.
+> 📖 If you are new to the MI-CDM or OMOP medical imaging, we strongly recommend reading the *Book of OHDSI* chapter on Medical Imaging. <ADD LINK.>
 
 ## 💡 Getting started
-Follow this flowchart to 
+
+The flowchart below provides a step-by-step guide for implementing the MI-CDM. Follow the workflow and answer each question to determine the appropriate implementation path for your institution.
+
+For additional details and recommendations, refer to the corresponding numbered sections referenced in the flowchart.
+
 <img width="900" height="400" alt="MI-CDM Convention - Page 1" src="https://github.com/user-attachments/assets/cf2b77bc-3ca2-4eea-b451-b9ca8e354673"/>
 
 ### 1:  Installing OMOP
@@ -66,12 +70,12 @@ We encourage implementers to review the proposed attribute list and identify any
 
 ### 6: ETL DICOM Attributes
 
-<add details>:
- - Extracting the header data and ingesting it into the measurements table 
- - Indexing a DICOM archive for the ETL 
- - Data Quality tests they can run to assess their goal 
- - How would you keep current  
- - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. 
+<add details>
+    - Extracting the header data and ingesting it into the measurements table 
+    - Indexing a DICOM archive for the ETL 
+    - Data Quality tests they can run to assess their goal 
+    - How would you keep current  
+    - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. 
 
 ### 7: Do you have image-derived features?
 
