@@ -7,7 +7,7 @@
 ### [[DICOM Background]]
 
 ### [[Medical Imaging Extension Conventions]]
-* test
+### [[Medical Imaging Extension Conventions/test]]
 
 ### [[References to relevant journal articles]]
 
