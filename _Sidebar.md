@@ -1,13 +1,13 @@
 ## ImageWG Wiki
 
-### [[Home]]
+### Home
+* [test]
 
 ### [[Imaging Evidence Network Governance]]
 
 ### [[DICOM Background]]
 
 ### [[Medical Imaging Extension Conventions]]
-### [[Medical Imaging Extension Conventions/test]]
 
 ### [[References to relevant journal articles]]
 
