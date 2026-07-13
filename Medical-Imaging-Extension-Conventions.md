@@ -8,11 +8,11 @@ For additional details and recommendations, refer to the corresponding numbered 
 
 <img width="900" height="400" alt="MI-CDM Convention - Page 1" src="https://github.com/user-attachments/assets/cf2b77bc-3ca2-4eea-b451-b9ca8e354673"/>
 
-### 1:  Installing OMOP
+### 1:  Installing OMOP.
 
 Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: https://github.com/OHDSI/CommonDataModel.
 
-### 2:  Add Medical Imaging extension tables
+### 2:  Add Medical Imaging extension tables (needs a volunteer to validate at a different site; <put your name/institution here>)
 
 
     CREATE TABLE dbo.image_occurrence(
@@ -44,11 +44,9 @@ Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: http
         alg_datetime timestamp
     );
 
-### 3: Add DICOM vocabulary as OMOP concepts
+### 3: Add DICOM vocabulary as OMOP concepts <Standard concepts v. custom concepts - where are we now regarding vocab integration? - Jen>
 
-<Standard concepts v. custom concepts - where are we now regarding vocab integration?>
-
-### 4: Establish a process to extract DICOM headers from PACS/VNA or a local repository
+### 4: Establish a process to extract DICOM headers from PACS/VNA or a local repository <share an example code/process/architecture - Blake>
 
 Implementation approaches vary across institutions. The primary goal is to extract DICOM header metadata without disrupting clinical operations. Before extraction, assess the expected storage and computational requirements, particularly when working with large imaging archives.
 
@@ -56,7 +54,7 @@ Although DICOM image files can be large, the MI-CDM imaging extension requires o
 
 Another critical consideration is establishing a reliable linkage between DICOM data and the corresponding procedure or procedure order in the clinical data warehouse. Plan the de-identification workflow carefully, as de-identifying DICOM files before linkage may remove the identifiers required to connect imaging data with clinical records in the research database.
 
-### 5: Review proposed DICOM attribute list
+### 5: Review proposed DICOM attribute list <This section needs a reviewer - <put your name here>>
 
 DICOM metadata contains both standard (public) attributes and manufacturer-specific private attributes. The MI-CDM DICOM Concepts vocabulary currently includes standard DICOM attributes and values defined by the DICOM standard. Private attributes are not included because their definitions vary across manufacturers and implementations.
 
@@ -66,9 +64,9 @@ The proposed attribute list is intended to capture metadata that are commonly us
 
 We encourage implementers to review the proposed attribute list and identify any frequently requested attributes that are missing. Feedback from the community will help refine future versions of the vocabulary and recommended attribute sets. Current proposed attribute lists are available for MR, CT, and mammography (MG) imaging modalities.
 
-<Add Kyulee's list here>
+<Add the Link to Kyulee's list here>
 
-### 6: ETL DICOM Attributes
+### 6: ETL DICOM Attributes <needs an author <put your name here>>
 
 <add details>
     - Extracting the header data and ingesting it into the measurements table 
@@ -77,7 +75,7 @@ We encourage implementers to review the proposed attribute list and identify any
     - How would you keep current  
     - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. 
 
-### 7: Do you have image-derived features?
+### 7: Do you have image-derived features? <needs a reviewer - <put your name here>>
 
 Image-derived features are findings or measurements generated directly from image pixels. Examples include outputs from image analysis algorithms, artificial intelligence models, segmentation results, radiomics features, and DICOM Structured Reports (SR).
 
@@ -85,13 +83,13 @@ These features should be stored in the Image_feature table and linked to the cor
 
 Features extracted from radiology reports are not considered image-derived features. Instead, they should be represented using the OMOP NOTE and NOTE_NLP tables and linked to the corresponding Image_occurrence record when appropriate.
 
-### 8: Have you implemented the MI-CDM?
+### 8: Have you implemented the MI-CDM? <needs a reviewer - <put your name here>>
 
 Before loading image-derived features, the source imaging series should already be represented in the Image_occurrence table. This linkage is essential for maintaining provenance and documenting the origin of each derived feature.
 
 By linking records in Image_feature to Image_occurrence, researchers can determine which image was used to generate a feature, measurement, or algorithm result. This provenance information supports reproducibility, validation, and downstream analysis.
 
-### 9: Do you have standardized concepts for the features?
+### 9: Do you have standardized concepts for the features? <needs a reviewer - <put your name here>>
 
 Image-derived features should be represented using standardized concepts from existing OMOP vocabularies. Standardized concepts improve interoperability, enable consistent analysis across institutions, and support federated research.
 
@@ -99,11 +97,13 @@ Depending on the feature, appropriate vocabularies may include LOINC, SNOMED CT,
 
 If a suitable standardized concept is not available, define a custom concept as described in Section 11.
 
-### 10: ETL Image features
+### 10: ETL Image features <needs an author <put your name here>>
 
 <add details>
+    - considerations for specific anatomical sites
+    - considerations for radiomics standards/vocabulary
 
-### 11: Define custom concepts
+### 11: Define custom concepts <needs a reviewer - <put your name here>>
 
 When a required imaging feature, finding, or algorithm output cannot be represented using an existing standardized concept, implementers may create custom concepts following OMOP CDM conventions.
 
