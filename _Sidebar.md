@@ -1,7 +1,6 @@
 ## ImageWG Wiki
 
-### Home
-* [test]
+### [[Home]]
 
 ### [[Imaging Evidence Network Governance]]
 
