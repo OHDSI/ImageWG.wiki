@@ -1,4 +1,6 @@
-### Linking Images to Episode 
+This page contains ETL Conventions extracting Attributes from DICOM Headers.  The goal of this web page is to establish consistency in ETL values across many sites.
+
+### Linking Imaging procedures to Episodes
 
 
 and episode events tables
