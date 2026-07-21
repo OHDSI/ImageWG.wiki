@@ -56,7 +56,7 @@ Although DICOM image files can be large, the MI-CDM imaging extension requires o
 
 Another critical consideration is establishing a reliable linkage between DICOM data and the corresponding procedure or procedure order in the clinical data warehouse. Plan the de-identification workflow carefully, as de-identifying DICOM files before linkage may remove the identifiers required to connect imaging data with clinical records in the research database.
 
-More details regarding accessing DICOM headers are here.  <Author: Blake to write: code/process/architecture; also include     - How would you keep current? - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. )
+More details regarding accessing DICOM headers are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-Extracting-DICOM-Headers).  <Author: Blake to write: code/process/architecture; also include     - How would you keep current? - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. )
 
 
 ### 5: Review proposed DICOM attribute list <This section needs a reviewer - <put your name here>>
