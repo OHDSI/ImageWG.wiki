@@ -33,6 +33,6 @@ To date, the traditional way to bring radiological concepts into the OMOP data m
 
 ### Scalability - needs an author
 
-### Provenance of imaging derived features - needs an author
+
 
 
