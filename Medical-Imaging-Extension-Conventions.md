@@ -75,9 +75,9 @@ More details regarding proposed high value DICOM attributes are [here](https://g
 
 At this point, you should understand how to access the DICOM headers and which DICOM acquisition attributes you plan to extract.  However, there is variability across modality manufacturers and institutions in the values (contents) of an attribute.
 
-It is essential that, as a community, we come to a common understanding and use standard conventions for ETL extraction to improve consistency of data to enable sharable cohort definitions across institutions.  These are described here.
+It is essential that, as a community, we come to a common understanding and use standard conventions for ETL extraction to improve consistency of data to enable sharable cohort definitions across institutions.  
 
-SHOULD we walk through every row of the image_occurrence and image_feature table? e.g., The DICOM attribute number is converted to an OMOP (custom) concept.  This concept value is used in the "measurement_concept_id" field.
+SHOULD we walk through every row of the image_occurrence and image_feature table? e.g., The DICOM attribute number is converted to an OMOP (custom) concept.  This concept value is used in the "measurement_concept_id" field.  If so, do this on the linked page, not here.
 
 EXAMPLE: I think perhaps a diagram of a DICOM header and the corresponding rows in OMOP tables?  Similar to the OMOP MI CDM paper in SIIM JIIM, but only include DICOM acquisition attributes (for now).
 
@@ -85,7 +85,7 @@ EXAMPLE: I think perhaps a diagram of a DICOM header and the corresponding rows 
     - Extracting the header data and ingesting it into the measurements table 
     - Data Quality tests they can run to assess their goal 
 
-More details regarding DICOM ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-DICOM-ETL-Conventions). <Author:  NEEDS ONE>
+More details regarding DICOM Acquisition Attribute ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-DICOM-ETL-Conventions). <Author:  NEEDS ONE>
 
 
 ### 7: Do you have image-derived features? <needs a reviewer for 2 paragraphs below - <put your name here>>
