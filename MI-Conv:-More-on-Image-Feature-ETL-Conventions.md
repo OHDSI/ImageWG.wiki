@@ -1,5 +1,5 @@
 
-# This page contains ETL Conventions for adding Image Features from image analysis algorithms (not DICOM headers or radiology reports) to OMOP. The goal of this web page is to establish consistency in representing imaging features across many sites.
+## This page contains ETL Conventions for adding Image Features from image analysis algorithms (not DICOM headers or radiology reports) to OMOP. The goal of this web page is to establish consistency in representing imaging features across many sites.
 
 ### Vocabulary issues around imaging findings (e;g., RadLex)
 
