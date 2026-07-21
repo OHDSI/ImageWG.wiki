@@ -1,4 +1,4 @@
-> 📖 If you are new to the MI-CDM or OMOP medical imaging, we strongly recommend reading the *Book of OHDSI* chapter on Medical Imaging. <ADD LINK.>
+> 📖** If you are new to the MI-CDM or OMOP medical imaging, we strongly recommend reading the *Book of OHDSI* chapter on Medical Imaging first.** <ADD LINK.>
 
 ## 💡 Getting started
 
