@@ -108,6 +108,8 @@ If a suitable standardized concept is not available, define a custom concept as 
     - considerations for specific anatomical sites
     - considerations for radiomics standards/vocabulary
 
+More details regarding ETL Conventions for Image Features is here. <need AUTHOR>
+
 ### 11: Define custom concepts <needs a reviewer for 2 paragraphs below - <put your name here>>
 
 When a required imaging feature, finding, or algorithm output cannot be represented using an existing standardized concept, implementers may create custom concepts following OMOP CDM conventions.
