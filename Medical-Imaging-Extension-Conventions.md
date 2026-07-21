@@ -69,7 +69,7 @@ The proposed attribute list is intended to capture metadata that are commonly us
 
 We encourage implementers to review the proposed attribute list and identify any frequently requested attributes that are missing. Feedback from the community will help refine future versions of the vocabulary and recommended attribute sets. Current proposed attribute lists are available for MR, CT, and mammography (MG) imaging modalities.
 
-More details regarding proposed high value DICOM attributes are here.  <Author: Kyulee>
+More details regarding proposed high value DICOM attributes are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-DICOM-Attribute-lists).  <Author: Kyulee>
 
 ### 6: ETL DICOM Attributes <needs an author for 2 paragraph summary <put your name here>>
 
