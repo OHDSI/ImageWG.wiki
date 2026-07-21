@@ -59,7 +59,7 @@ Another critical consideration is establishing a reliable linkage between DICOM 
 More details regarding accessing DICOM headers are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-Extracting-DICOM-Headers).  <Author: Blake to write: code/process/architecture; also include     - How would you keep current? - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. )
 
 
-### 5: Review proposed DICOM attribute list <This section needs a reviewer - <put your name here>>
+### 5: Review proposed DICOM acquisition attribute list <This section needs a reviewer - <put your name here>>
 
 DICOM metadata contains both standard (public) attributes and manufacturer-specific private attributes. The MI-CDM DICOM Concepts vocabulary currently includes standard DICOM attributes and values defined by the DICOM standard. Private attributes are not included because their definitions vary across manufacturers and implementations.
 
@@ -71,7 +71,15 @@ We encourage implementers to review the proposed attribute list and identify any
 
 More details regarding proposed high value DICOM attributes are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-DICOM-Attribute-lists).  <Author: Kyulee>
 
-### 6: ETL DICOM Attributes <needs an author for 2 paragraph summary <put your name here>>
+### 6: ETL DICOM Acquisition Attributes <needs an author for 2 paragraph summary <put your name here>>
+
+At this point, you should understand how to access the DICOM headers and which DICOM acquisition attributes you plan to extract.  However, there is variability across modality manufacturers and institutions in the values (contents) of an attribute.
+
+It is essential that, as a community, we come to a common understanding and use standard conventions for ETL extraction to improve consistency of data to enable sharable cohort definitions across institutions.  These are described here.
+
+SHOULD we walk through every row of the image_occurrence and image_feature table? e.g., The DICOM attribute number is converted to an OMOP (custom) concept.  This concept value is used in the "measurement_concept_id" field.
+
+EXAMPLE: I think perhaps a diagram of a DICOM header and the corresponding rows in OMOP tables?  Similar to the OMOP MI CDM paper in SIIM JIIM, but only include DICOM acquisition attributes (for now).
 
 <add details>
     - Extracting the header data and ingesting it into the measurements table 
