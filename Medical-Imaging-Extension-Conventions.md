@@ -8,6 +8,8 @@ For additional details and recommendations, refer to the corresponding numbered 
 
 <img width="900" height="400" alt="MI-CDM Convention - Page 1" src="https://github.com/user-attachments/assets/cf2b77bc-3ca2-4eea-b451-b9ca8e354673"/>
 
+Note that results from radiology or other imaging reports are organized through the OMOP NLP_note table.  (see FAQ)  Conversely, DICOM Structured Report (SR) objects would be included in the methodology below.
+
 ### 1:  Installing OMOP.
 
 Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: https://github.com/OHDSI/CommonDataModel.
