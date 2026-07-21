@@ -77,7 +77,7 @@ More details regarding proposed high value DICOM attributes are [here](https://g
     - Extracting the header data and ingesting it into the measurements table 
     - Data Quality tests they can run to assess their goal 
 
-More details regarding DICOM ETL Conventions are here. <Author:  NEEDS ONE>
+More details regarding DICOM ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-DICOM-ETL-Conventions). <Author:  NEEDS ONE>
 
 
 ### 7: Do you have image-derived features? <needs a reviewer for 2 paragraphs below - <put your name here>>
