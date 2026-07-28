@@ -1,5 +1,3 @@
-# MI Conv: More on DICOM Attribute Lists
-
 ## Why an essential DICOM metadata subset is needed
 
 Reproducibility of medical imaging AI depends on acquisition parameters, which are recorded in DICOM metadata. The Medical Imaging CDM (MI-CDM), an extension of the OMOP CDM, brings these parameters into a standardized, multi-institutional framework. Loading the full raw tag set is impractical, however, because hundreds of attributes attach to every image and many are redundant or modality-specific, imposing a storage and curation burden that is currently a principal barrier to MI-CDM adoption. A necessary and sufficient subset of acquisition metadata is therefore required.
