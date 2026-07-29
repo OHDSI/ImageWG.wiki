@@ -7,10 +7,10 @@
 ### [[DICOM Background]]
 
 ### [[Medical Imaging Extension Conventions]]
-### [[MI Conv: More on Extracting DICOM Headers]]
-### [[MI Conv: More on DICOM Attribute lists]]
-### [[MI Conv: More on DICOM ETL Conventions]]
-### [[MI Conv: More on Image Feature ETL Conventions]]
+#### [[- Extracting DICOM Headers]]
+#### [[- DICOM Attribute lists]]
+#### [[- DICOM ETL Conventions]]
+#### [[- Image Feature ETL Conventions]]
 
 ### [[Medical Imaging FAQ]]
 
