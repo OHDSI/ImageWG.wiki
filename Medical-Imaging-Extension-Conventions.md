@@ -123,18 +123,3 @@ More details regarding ETL Conventions for Image Features is here. <need AUTHOR>
 When a required imaging feature, finding, or algorithm output cannot be represented using an existing standardized concept, implementers may create custom concepts following OMOP CDM conventions.
 
 OHDSI recommends assigning custom concept identifiers within the 2-billion range to avoid conflicts with concepts distributed through the standard OMOP vocabularies. Custom concepts should be clearly documented and maintained locally to support reproducibility and future vocabulary harmonization efforts.
-
-### FAQ
- - Linking imaging features and results from radiology reports
- - Compare image-derived features to interpretation from imaging specialists 
- - Note the model similarity to the note/Note_NLP model used for NLP/LLM work. 
- - The pipeline for taking imaging, applying algorithms, and generating imaging features with provenance 
- - How to generate concepts for radionomic features 
- - Where is the feature location coding with a concept 
- - Granularity 
- - How do we link features together into imaging findings 
- - Version control of the algorithm used 
- - Aka a finding is a nodule which has many features 
- - How do we link imaging findings over time or across imaging modalities 
- - Episode and episode events tables 
- - Vocabulary issues around imaging findings (e;g., RadLex)
