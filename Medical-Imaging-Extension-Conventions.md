@@ -71,20 +71,15 @@ We encourage implementers to review the proposed attribute list and identify any
 
 More details regarding proposed high value DICOM attributes are [here](https://github.com/OHDSI/ImageWG/wiki/Convention%3A-DICOM-Attribute-lists).  <Author: Kyulee>
 
-### 6: ETL DICOM Acquisition Attributes <needs an author for 2 paragraph summary <put your name here>>
+### 6: ETL DICOM Acquisition Attributes
 
 The MI-CDM ETL process integrates DICOM imaging metadata with an existing OMOP CDM while preserving connections between the imaging data and their clinical context. DICOM metadata are extracted from imaging files or another structured source, linked to the corresponding OMOP `PERSON` and `PROCEDURE_OCCURRENCE` records, and transformed into MI-CDM. Core series-level information, including imaging date, modality, anatomical site, Study and Series Instance UIDs, and file location, is stored in `IMAGE_OCCURRENCE`. Additional DICOM attributes, such as acquisition parameters, are represented in the OMOP `MEASUREMENT` table using DICOM concepts and linked back to the source `IMAGE_OCCURRENCE` record to maintain provenance.
 
-When image-derived findings or quantitative features are available, they are represented using the `IMAGE_FEATURE` and `MEASUREMENT` tables. `IMAGE_FEATURE` describes the imaging finding, its visual characteristics, anatomical location, and provenance, while quantitative or coded results are stored in `MEASUREMENT`. These records remain linked to the source imaging series, enabling imaging metadata and derived features to be queried alongside standardized clinical data within OMOP. The following conventions provide guidance for preparing the required tables and vocabularies, mapping DICOM metadata, establishing clinical linkages, and loading imaging-derived results into MI-CDM.
-
 More details regarding DICOM Acquisition Attribute ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/Convention:-ETL-DICOM-Attributes-to-OMOP). <Author: Jen>
-
 
 ### 7: Do you have image-derived features? <needs a reviewer for 2 paragraphs below - <put your name here>>
 
-Image-derived features are findings or measurements generated directly from image pixels. Examples include outputs from image analysis algorithms, artificial intelligence models, segmentation results, radiomics features, and DICOM Structured Reports (SR).
-
-These features should be stored in the Image_feature table and linked to the corresponding Image_occurrence record to preserve provenance.
+When image-derived findings or quantitative features are available, they are represented using the `IMAGE_FEATURE` and `MEASUREMENT` tables. Examples include outputs from image analysis algorithms, artificial intelligence models, segmentation results, radiomics features, and DICOM Structured Reports (SR). `IMAGE_FEATURE` describes the imaging finding, its visual characteristics, anatomical location, and provenance, while quantitative or coded results are stored in `MEASUREMENT`. These records remain linked to the source imaging series, enabling imaging metadata and derived features to be queried alongside standardized clinical data within OMOP. The following [conventions](https://github.com/OHDSI/ImageWG/wiki/Convention:-ETL-DICOM-Attributes-to-OMOP) provide guidance for preparing the required tables and vocabularies and for loading imaging-derived results into MI-CDM.
 
 Features extracted from radiology reports are not considered image-derived features. Instead, they should be represented using the OMOP NOTE and NOTE_NLP tables and linked to the corresponding Image_occurrence record when appropriate.
 
