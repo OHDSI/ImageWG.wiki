@@ -9,7 +9,7 @@
 ### [[Medical Imaging Extension Conventions]]
 #### [[Convention: Extracting DICOM Headers]]
 #### [[Convention: DICOM Attribute lists]]
-#### [[Convention: ETL DICOM Attribute to OMOP]]
+#### [[Convention: ETL DICOM Attributes to OMOP]]
 #### [[Convention: Image Feature ETL Conventions]]
 
 ### [[Medical Imaging FAQ]]
