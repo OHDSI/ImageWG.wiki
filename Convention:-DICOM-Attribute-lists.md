@@ -139,3 +139,5 @@ Each tag is listed with its [custom OMOP concept ID](https://github.com/paulnagy
 | (0028,0004) | Photometric Interpretation | 2128002086 |
 
 ---
+## Protocol & reference
+The candidate selection protocol is available from the dicom-ai-survey GitHub repository: https://github.com/dr-you-group/dicom-ai-survey
