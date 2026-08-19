@@ -1,6 +1,5 @@
 # DICOM Background - and integrating images with reports and measurements
 
-Need summary statement of this page and sublinks here!
 
 Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously and globally adopted international standard for storing, transmitting, and handling medical imaging information and related data. It enables interoperability across devices and systems used in clinical imaging workflows.
 
@@ -100,7 +99,7 @@ When a radiology report is created, there are several pieces of information that
 
 For a more detailed mapping of all required attributes, refer to the Integrating the Healthcare Enterprise (IHE) Radiology Technical Framework Scheduled Workflow (SWF.b) profile.  IHE is a standards organization that maps multiple standards together to solve the complete workflow for specific clinical use cases.
 
-## What are the challenges of working with imaging data for research -- Blake, Paul (Eric to review)
+## What are the challenges of working with imaging data for research -- This section is still under construction!
 
 ### Variability of imaging protocoling 
 
@@ -124,7 +123,7 @@ For a more detailed mapping of all required attributes, refer to the Integrating
 
 ## How to incorporate anatomic vocabularies  
 
-### Body part imaged 
+### Body Part Examined
 
 Body part imaged is part of the image acquisition attributes and is captured in the image_occurrence table anatomic_site_concept_id.
 
