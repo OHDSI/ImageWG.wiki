@@ -12,7 +12,7 @@ This wiki consists of:
 2. Book of OHDSI Medical Imaging Chapter - the high level introduction (link coming soon)
 3. [Charter of Imaging Evidence Network](https://github.com/OHDSI/ImageWG/wiki/Imaging-Evidence-Network-Governance) members - how we work together to produce evidence
 4. The DICOM Standard - [Background and Complexities](https://github.com/OHDSI/ImageWG/wiki/DICOM-Background)
-5. Getting started:   [Decision tree, ETL methods, and ETL conventions](https://github.com/OHDSI/ImageWG/wiki/Medical-Imaging-Information-and-Conventions) - technical implementation - not sure where to start implementation after Book of OHDSI?  START HERE.
+5. Getting started:   [Decision tree, ETL methods, and ETL conventions](https://github.com/OHDSI/ImageWG/wiki/Medical-Imaging-Extension-Conventions) - technical implementation - not sure where to start implementation after Book of OHDSI?  START HERE.
 6. There are several wiki pages with detailed information.  All begin with "MI Conv(entions): More on...".  These links are contained within the Getting Started page above.
 7. Examples of use (use cases) - cohort discovery with Atlas - coming soon.
 8.  [Reference papers and materials](https://github.com/OHDSI/ImageWG/wiki/References-to-relevant-journal-articles)
