@@ -14,8 +14,7 @@ Note that results from radiology or other imaging reports are organized through 
 
 Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: https://github.com/OHDSI/CommonDataModel.
 
-### 2:  Add Medical Imaging extension tables (needs a volunteer to validate at a different site; <put your name/institution here>)
-
+### 2:  Add Medical Imaging extension tables 
 
     CREATE TABLE dbo.image_occurrence(
         image_occurrence_id integer NOT NULL,
@@ -48,7 +47,7 @@ Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: http
 
 ### 3: Add DICOM vocabulary as OMOP concepts <Standard concepts v. custom concepts - where are we now regarding vocab integration? - Jen>
 
-### 4: Establish a process to extract DICOM headers from PACS/VNA or a local repository <Reviewer of 3 paragraphs below: your name>
+### 4: Establish a process to extract DICOM headers from PACS/VNA or a local repository 
 
 Implementation approaches vary across institutions. The primary goal is to extract DICOM header metadata without disrupting clinical operations. Before extraction, assess the expected storage and computational requirements, particularly when working with large imaging archives.
 
@@ -59,7 +58,7 @@ Another critical consideration is establishing a reliable linkage between DICOM 
 More details regarding accessing DICOM headers are [here](https://github.com/OHDSI/ImageWG/wiki/MI-Conv%3A-More-on-Extracting-DICOM-Headers).  <Author: Blake to write: code/process/architecture; also include     - How would you keep current? - Performance throttling needed for migration off of Production PACS systems.  Throughput concerns the overall system. )
 
 
-### 5: Review proposed DICOM acquisition attribute list <This section needs a reviewer - <put your name here>>
+### 5: Review proposed DICOM acquisition attribute list
 
 DICOM metadata contains both standard (public) attributes and manufacturer-specific private attributes. The MI-CDM DICOM Concepts vocabulary currently includes standard DICOM attributes and values defined by the DICOM standard. Private attributes are not included because their definitions vary across manufacturers and implementations.
 
@@ -77,19 +76,19 @@ The MI-CDM ETL process integrates DICOM imaging metadata with an existing OMOP C
 
 More details regarding DICOM Acquisition Attribute ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/Convention:-ETL-DICOM-Attributes-to-OMOP). <Author: Jen>
 
-### 7: Do you have image-derived features? <needs a reviewer for 2 paragraphs below - <put your name here>>
+### 7: Do you have image-derived features? 
 
 When image-derived findings or quantitative features are available, they are represented using the `IMAGE_FEATURE` and `MEASUREMENT` tables. Examples include outputs from image analysis algorithms, artificial intelligence models, segmentation results, radiomics features, and DICOM Structured Reports (SR). `IMAGE_FEATURE` describes the imaging finding, its visual characteristics, anatomical location, and provenance, while quantitative or coded results are stored in `MEASUREMENT`. These records remain linked to the source imaging series, enabling imaging metadata and derived features to be queried alongside standardized clinical data within OMOP. The following [conventions](https://github.com/OHDSI/ImageWG/wiki/Convention:-ETL-DICOM-Attributes-to-OMOP) provide guidance for preparing the required tables and vocabularies and for loading imaging-derived results into MI-CDM.
 
 Features extracted from radiology reports are not considered image-derived features. Instead, they should be represented using the OMOP NOTE and NOTE_NLP tables and linked to the corresponding Image_occurrence record when appropriate.
 
-### 8: Have you implemented the MI-CDM? <needs a reviewer for 2 paragraphs below - <put your name here>>
+### 8: Have you implemented the MI-CDM?
 
 Before loading image-derived features, the source imaging series should already be represented in the Image_occurrence table. This linkage is essential for maintaining provenance and documenting the origin of each derived feature.
 
 By linking records in Image_feature to Image_occurrence, researchers can determine which image was used to generate a feature, measurement, or algorithm result. This provenance information supports reproducibility, validation, and downstream analysis.
 
-### 9: Do you have standardized concepts for the features? <needs a reviewer for 2 paragraphs below- <put your name here>>
+### 9: Do you have standardized concepts for the features? 
 
 Image-derived features should be represented using standardized concepts from existing OMOP vocabularies. Standardized concepts improve interoperability, enable consistent analysis across institutions, and support federated research.
 
@@ -97,7 +96,9 @@ Depending on the feature, appropriate vocabularies may include LOINC, SNOMED CT,
 
 If a suitable standardized concept is not available, define a custom concept as described in Section 11.
 
-### 10: ETL Image features <needs an author <put your name here>>
+### 10: ETL Image features 
+
+This section is coming soon.  Image features (e.g., tumor volume or spiculation) are represented by other ontologies, most notably RSNA/ACR RadLex.  In research, agentic AI algorithms will be able to add image features to these OMOP MI CDM tables.  In clinical practice, we will get to the point where confirmed image features will also be able to be added to the OMOP MI CDM tables, with different provenance, obviously. 
 
 <add details>
     - considerations for specific anatomical sites
@@ -105,7 +106,7 @@ If a suitable standardized concept is not available, define a custom concept as 
 
 More details regarding ETL Conventions for Image Features is here. <need AUTHOR>
 
-### 11: Define custom concepts <needs a reviewer for 2 paragraphs below - <put your name here>>
+### 11: Define custom concepts 
 
 When a required imaging feature, finding, or algorithm output cannot be represented using an existing standardized concept, implementers may create custom concepts following OMOP CDM conventions.
 
