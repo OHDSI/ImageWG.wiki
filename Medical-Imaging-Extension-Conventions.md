@@ -10,6 +10,8 @@ For additional details and recommendations, refer to the corresponding numbered 
 
 Note that results from radiology or other imaging reports are organized through the OMOP NLP_note table.  (see FAQ)  Conversely, DICOM Structured Report (SR) objects would be included in the methodology below.
 
+Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
+
 ### 1:  Installing OMOP.
 
 Please refer to the Common Data Model Workgroup to initialize the OMOP CDM: https://github.com/OHDSI/CommonDataModel.
@@ -111,3 +113,5 @@ More details regarding ETL Conventions for Image Features is here. <need AUTHOR>
 When a required imaging feature, finding, or algorithm output cannot be represented using an existing standardized concept, implementers may create custom concepts following OMOP CDM conventions.
 
 OHDSI recommends assigning custom concept identifiers within the 2-billion range to avoid conflicts with concepts distributed through the standard OMOP vocabularies. Custom concepts should be clearly documented and maintained locally to support reproducibility and future vocabulary harmonization efforts.
+
+Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
