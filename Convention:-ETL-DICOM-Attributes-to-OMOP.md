@@ -24,6 +24,8 @@ The Medical Imaging Common Data Model (MI-CDM) extends the OMOP Common Data Mode
 The overall DICOM-to-OMOP ETL workflow is summarized below. DICOM metadata are first linked to the corresponding OMOP patient and imaging procedure. Core series-level information is stored in <code>IMAGE_OCCURRENCE</code>, while additional acquisition metadata are stored in <code>MEASUREMENT</code>. If image-derived findings are available, they are represented using <code>IMAGE_FEATURE</code> and linked measurements.
 </p>
 
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
+
 ```mermaid
 flowchart TD
     A[DICOM Files / Metadata] --> B[Extract DICOM Metadata]
