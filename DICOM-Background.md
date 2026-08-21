@@ -5,6 +5,8 @@ Digital Imaging and Communications in Medicine (DICOM) is the ubiquitously and g
 
 In contrast, other image formats, such as jpeg, png, and NIfTI are not typically used in clinical practice, with the exception of visible light images, such as dermatology or endoscopy, where JPEG formats may be encapsulated within a DICOM wrapper. Modalities like radiology, cardiology, and pathology require higher bit-depth (e.g., 12-bit grayscale) and rich metadata, which these formats do not support. DICOM, on the other hand, embeds image acquisition parameters (e.g., slice thickness) and patient information directly within the file.
 
+Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
+
 ## The DICOM Standard
 
 DICOM has three primary components:
@@ -144,4 +146,6 @@ Finally, for some body parts, laterality must be considered.  DICOM contains "La
 ## More on the DICOM Standard
 
 For additional information, consider the following resources:
+
+Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
 
