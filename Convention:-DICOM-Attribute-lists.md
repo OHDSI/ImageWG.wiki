@@ -2,6 +2,8 @@
 
 Reproducibility of medical imaging AI depends on acquisition parameters, which are recorded in DICOM metadata. The Medical Imaging CDM (MI-CDM), an extension of the OMOP CDM, brings these parameters into a standardized, multi-institutional framework. Loading the full raw tag set is impractical, however, because hundreds of attributes attach to every image and many are redundant or modality-specific, imposing a storage and curation burden that is currently a principal barrier to MI-CDM adoption. A necessary and sufficient subset of acquisition metadata is therefore required.
 
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
+
 ## How the subset was selected
 
 Expert review is the ideal way to decide which attributes matter, but the number of tags is too large to screen manually. We therefore derived a data-driven candidate list to seed and focus that review. Acquisition parameters were mined from open-access imaging AI literature published between July 2024 and June 2025 on PubMed Central (1,010 CT, 1,089 MR, 56 MG, and 727 X-ray publications), extracted with a few-shot LLM, and mapped to standard DICOM attributes through the pipeline shown below. Tags reported by more than 5% of papers per modality were retained as candidates, and this frequency-based selection was validated against model-performance variation through AI model replication, where the retained tags proved markedly enriched for performance-relevant attributes. The resulting modality-specific lists are **data-driven candidates pending expert review**.
