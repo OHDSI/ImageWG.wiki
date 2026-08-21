@@ -6,7 +6,7 @@ This wiki is intended for individuals integrating imaging with clinical EHR data
 
 Navigation of pages is along the right hand side.
 
-Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
 
 This wiki consists of:
 
@@ -31,7 +31,7 @@ Medical Imaging Research has accelerated greatly since 2012 and the invention of
 
 To date, the traditional way to bring radiological concepts into the OMOP data model has been through text extraction techniques from radiological notes.  Radiology notes acquired clinically often lack the structured morphological features that are of benefit to research.  The work described here is an Imaging extension to the OMOP model to enable source imaging data to be indexable into the OMOP model along with features derived from segmentation algorithms.
 
-Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
 
 
 ### Vision for federated learning with imaging data we can accomplish  - needs an author
