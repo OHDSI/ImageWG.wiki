@@ -6,6 +6,8 @@ This wiki is intended for individuals integrating imaging with clinical EHR data
 
 Navigation of pages is along the right hand side.
 
+Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
+
 This wiki consists of:
 
 1. Goals of incorporating imaging into Observational Research (below)
@@ -28,6 +30,8 @@ Medical Imaging is an essential part of medicine for detecting disease and for a
 Medical Imaging Research has accelerated greatly since 2012 and the invention of the deep convolutional neural networks for their ability be able to learn how to segment and classify medical images.  In 2012, DCNN were introduced in winning the ImageNet challenge used to categorize visible light images.  In 2024 over 10,000 papers were published in medical imaging (cite pubmed).
 
 To date, the traditional way to bring radiological concepts into the OMOP data model has been through text extraction techniques from radiological notes.  Radiology notes acquired clinically often lack the structured morphological features that are of benefit to research.  The work described here is an Imaging extension to the OMOP model to enable source imaging data to be indexable into the OMOP model along with features derived from segmentation algorithms.
+
+Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
 
 
 ### Vision for federated learning with imaging data we can accomplish  - needs an author
