@@ -6,11 +6,12 @@ The flowchart below provides a step-by-step guide for implementing the MI-CDM. F
 
 For additional details and recommendations, refer to the corresponding numbered sections referenced in the flowchart.
 
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
+
 <img width="900" height="400" alt="MI-CDM Convention - Page 1" src="https://github.com/user-attachments/assets/cf2b77bc-3ca2-4eea-b451-b9ca8e354673"/>
 
 Note that results from radiology or other imaging reports are organized through the OMOP NLP_note table.  (see FAQ)  Conversely, DICOM Structured Report (SR) objects would be included in the methodology below.
 
-Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
 
 ### 1:  Installing OMOP.
 
@@ -114,4 +115,4 @@ When a required imaging feature, finding, or algorithm output cannot be represen
 
 OHDSI recommends assigning custom concept identifiers within the 2-billion range to avoid conflicts with concepts distributed through the standard OMOP vocabularies. Custom concepts should be clearly documented and maintained locally to support reproducibility and future vocabulary harmonization efforts.
 
-Have a question?  Post questions or issues to forums.ohdsi.org with the tag #imaging and we will get right back to you!
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
