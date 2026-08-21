@@ -1,4 +1,7 @@
-### FAQ
+### FAQ - In Development
+
+Have a question?  Post questions or issues to [forums.ohdsi.org](https://forums.ohdsi.org/) with the tag **#imaging** and we will get right back to you!
+
  - Linking imaging features and results from radiology reports
  - Compare image-derived features to interpretation from imaging specialists 
  - Note the model similarity to the note/Note_NLP model used for NLP/LLM work. 
