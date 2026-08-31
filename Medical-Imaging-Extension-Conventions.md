@@ -71,13 +71,13 @@ The proposed attribute list is intended to capture metadata that are commonly us
 
 We encourage implementers to review the proposed attribute list and identify any frequently requested attributes that are missing. Feedback from the community will help refine future versions of the vocabulary and recommended attribute sets. Current proposed attribute lists are available for MR, CT, and mammography (MG) imaging modalities.
 
-More details regarding proposed high value DICOM attributes are [here](https://github.com/OHDSI/ImageWG/wiki/Convention%3A-DICOM-Attribute-lists).  <Author: Kyulee>
+More details regarding proposed high value DICOM attributes are [here](https://github.com/OHDSI/ImageWG/wiki/Convention%3A-DICOM-Attribute-lists).  
 
 ### 6: ETL DICOM Acquisition Attributes
 
 The MI-CDM ETL process integrates DICOM imaging metadata with an existing OMOP CDM while preserving connections between the imaging data and their clinical context. DICOM metadata are extracted from imaging files or another structured source, linked to the corresponding OMOP `PERSON` and `PROCEDURE_OCCURRENCE` records, and transformed into MI-CDM. Core series-level information, including imaging date, modality, anatomical site, Study and Series Instance UIDs, and file location, is stored in `IMAGE_OCCURRENCE`. Additional DICOM attributes, such as acquisition parameters, are represented in the OMOP `MEASUREMENT` table using DICOM concepts and linked back to the source `IMAGE_OCCURRENCE` record to maintain provenance.
 
-More details regarding DICOM Acquisition Attribute ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/Convention:-ETL-DICOM-Attributes-to-OMOP). <Author: Jen>
+More details regarding DICOM Acquisition Attribute ETL Conventions are [here](https://github.com/OHDSI/ImageWG/wiki/Convention:-ETL-DICOM-Attributes-to-OMOP). 
 
 ### 7: Do you have image-derived features? 
 
